@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coğrafya V1 - 11.8</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand brand-title-only">
+        <h1>Ç<span class="brand-globe">🌍</span>ğrafya</h1>
+      </div>
+
+      <div class="selectors">
+        <label>
+          Sınav Seçimi:
+          <select id="examSelect">
+            <option selected>KPSS Ön Lisans</option>
+            <option>KPSS Lisans</option>
+            <option>LGS</option>
+            <option>YKS</option>
+          </select>
+        </label>
+
+        <select id="topicSelect" class="topicSelectHidden" aria-hidden="true" tabindex="-1">
+          <option selected>İklim</option>
+          <option>Yer Şekilleri</option>
+          <option>Tarım</option>
+          <option>Sanayi</option>
+          <option>Enerji</option>
+          <option>Nüfus</option>
+          <option>Ulaşım</option>
+        </select>
+      </div>
+
+      <button class="premium" onclick="alert('Premium yakında aktif olacak.')">👑 Premium’a Geç</button>
+    </header>
+
+    <main class="main">
+      <aside class="sidebar">
+        <button class="nav active" data-topic="İklim">🌧<span>İklim</span></button>
+        <button class="nav" data-topic="Yer Şekilleri">⛰<span>Yer Şekilleri</span></button>
+        <button class="nav" data-topic="Tarım">🌾<span>Tarım</span></button>
+        <button class="nav" data-topic="Sanayi">🏭<span>Sanayi</span></button>
+        <button class="nav" data-topic="Enerji">⚡<span>Enerji</span></button>
+        <button class="nav" data-topic="Nüfus">👥<span>Nüfus</span></button>
+        <button class="nav" data-topic="Ulaşım">🛣<span>Ulaşım</span></button>
+        <button class="nav" id="quizBtn">❓<span>Soru Çöz</span></button>
+      </aside>
+
+      <section class="mapArea">
+        <div class="turkeyMap">
+          <svg id="turkeySvg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMin meet">
+            <defs>
+              <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#000000" flood-opacity="0.35"/>
+              </filter>
+              <clipPath id="turkeyClimateClip" clipPathUnits="userSpaceOnUse"></clipPath>
+            </defs>
+
+            <g id="mapGroup">
+              <rect x="-300" y="-240" width="1600" height="1040" fill="transparent"></rect>
+
+              <text class="seaSvg blackseaSvg" x="560" y="55">KARADENİZ</text>
+              <text class="seaSvg marmaraSvg" x="180" y="190">MARMARA DENİZİ</text>
+              <text class="seaSvg adalarSvg" x="70" y="350" transform="rotate(-68 70 350)">ADALAR DENİZİ</text>
+              <text class="seaSvg medSvg" x="485" y="520">AKDENİZ</text>
+
+              <g id="climateLayer" pointer-events="none">
+                <image id="iklimResmi" href="iklim-hazir.png" x="0" y="0" width="1000" height="560" preserveAspectRatio="none" clip-path="url(#turkeyClimateClip)"></image>
+              </g>
+              <g id="provinceLayer" filter="url(#softShadow)"></g>
+              <g id="selectedCityLayer"></g>
+
+              <g id="compassSvg" transform="translate(92 455)">
+                <circle cx="0" cy="0" r="48" class="compassCircle"></circle>
+                <text x="0" y="-30" class="compassText">N</text>
+                <text x="0" y="5" class="compassRoseSvg">✦</text>
+                <text x="0" y="36" class="compassText">S</text>
+              </g>
+            </g>
+          </svg>
+
+          <div class="climateLegend" aria-label="İklim renk açıklamaları">
+            <strong>İklim Katmanı</strong>
+            <span><i class="lg karadeniz"></i>Karadeniz İklimi</span>
+            <span><i class="lg akdeniz"></i>Akdeniz İklimi</span>
+            <span><i class="lg marmara"></i>Marmara Geçiş İklimi</span>
+            <span><i class="lg ic-karasal"></i>İç Anadolu Karasal İklimi</span>
+            <span><i class="lg sert-karasal"></i>Doğu Anadolu Sert Karasal İklimi</span>
+            <span><i class="lg guneydogu-karasal"></i>Güneydoğu Karasal İklimi</span>
+          </div>
+
+
+          <div class="zoom">
+            <button id="zoomOutBtn">−</button>
+            <button id="zoomInBtn">+</button>
+            <button id="resetMapBtn">⌖</button>
+          </div>
+        </div>
+        <div id="cityInfoCard" class="cityInfoCard" aria-live="polite">
+          <div class="cityInfoHeader">
+            <div>
+              <span class="cityInfoEyebrow">📍 Şehir Bilgi Kartı</span>
+              <h2 id="cityInfoTitle">İstanbul</h2>
+              <p id="cityInfoSubtitle">Marmara Geçiş İklimi</p>
+            </div>
+          </div>
+
+          <div class="cityInfoGrid">
+            <section class="cityInfoBlock">
+              <strong>🌦 İklim Özellikleri</strong>
+              <ul id="cityInfoFeatures"></ul>
+            </section>
+
+            <section class="cityPremiumBlock">
+              <strong>👑 Premium</strong>
+              <p>KPSS çıkmış sorular, deneme testleri ve harita üzerinden soru çözme bölümü sonraki sürümde açılacak.</p>
+            </section>
+          </div>
+        </div>
+
+        <div class="bottomCards">
+          <button>🌦 İklim Tipleri</button>
+          <button>🌧 Yağış</button>
+          <button>💨 Rüzgarlar</button>
+          <button>🌊 Denizellik - Karasallık</button>
+          <button>🏔 Bakı Etkisi</button>
+          <button>⛰ Yükselti Etkisi</button>
+        </div>
+      </section>
+</main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

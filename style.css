@@ -1,0 +1,655 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #06101f;
+  color: white;
+}
+
+.app {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #14345a, #06101f 55%);
+}
+
+.topbar {
+  height: 66px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  background: rgba(4, 12, 24, .9);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 190px;
+}
+
+.logo {
+  font-size: 34px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.selectors {
+  display: flex;
+  gap: 8px;
+  flex: 0 1 auto;
+}
+
+label {
+  color: #cbd8ef;
+  font-size: 14px;
+}
+
+select {
+  margin-left: 6px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: #101d32;
+  color: white;
+  border: 1px solid rgba(255,255,255,.15);
+  font-size: 13px;
+}
+
+.premium {
+  margin-left: auto;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #d49b2a;
+  color: #ffd66d;
+  background: rgba(212,155,42,.14);
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  height: calc(100vh - 66px);
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 10px;
+  background: rgba(5, 15, 30, .88);
+  border-right: 1px solid rgba(255,255,255,.1);
+}
+
+.nav {
+  height: 72px;
+  color: white;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.nav span {
+  display: block;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.nav.active {
+  border-color: #1f8cff;
+  background: rgba(31,140,255,.22);
+}
+
+.mapArea {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.turkeyMap {
+  position: relative;
+  flex: 0 0 min(57vh, 510px);
+  min-height: 292px;
+  margin: 8px 14px 2px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.18);
+  background:
+    radial-gradient(circle at 48% 35%, rgba(34, 124, 180, .34), transparent 33%),
+    linear-gradient(180deg, #061d34 0%, #073a63 46%, #061d34 100%);
+  box-shadow: inset 0 0 90px rgba(0,0,0,.45);
+  touch-action: none;
+  user-select: none;
+}
+
+#turkeySvg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#turkeySvg:active {
+  cursor: grabbing;
+}
+
+.province {
+  fill: rgba(255,255,255,.001);
+  stroke: rgba(33, 41, 50, .82);
+  stroke-width: 1.15;
+  vector-effect: non-scaling-stroke;
+  transition: fill .12s ease, stroke .12s ease, fill-opacity .12s ease;
+  cursor: pointer;
+}
+
+#climateLayer,
+#iklimResmi {
+  pointer-events: none;
+}
+
+#iklimResmi {
+  opacity: .92;
+  mix-blend-mode: normal;
+}
+
+.province:hover {
+  fill: rgba(223,239,255,.24);
+  fill-opacity: .82;
+  stroke: #1f8cff;
+  stroke-width: 2;
+}
+
+.province.selected {
+  fill: rgba(127,214,164,.24);
+  fill-opacity: .9;
+  stroke: #35d07f;
+  stroke-width: 3;
+}
+
+.clicked-city-label-bg {
+  fill: rgba(255,255,255,.95);
+  stroke: rgba(53,208,127,.96);
+  stroke-width: 2;
+}
+
+.clicked-city-label-text {
+  fill: #06101f;
+  font-size: 18px;
+  font-weight: 900;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  paint-order: stroke;
+  stroke: rgba(255,255,255,.55);
+  stroke-width: 3px;
+}
+
+.seaSvg {
+  fill: rgba(200, 229, 255, .78);
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: rgba(0,0,0,.38);
+  stroke-width: 4px;
+}
+
+.marmaraSvg {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.adalarSvg {
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.compassCircle {
+  fill: rgba(4,12,24,.55);
+  stroke: rgba(255,255,255,.30);
+  stroke-width: 1.4;
+}
+
+.compassText {
+  fill: #dcecff;
+  font-size: 14px;
+  font-weight: 900;
+  text-anchor: middle;
+}
+
+.compassRoseSvg {
+  fill: #dcecff;
+  font-size: 44px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+
+.climateLegend {
+  position: absolute;
+  left: 22px;
+  top: 43%;
+  bottom: auto;
+  z-index: 5;
+  width: min(84%, 660px);
+  padding: 5px 8px;
+  border-radius: 12px;
+  background: rgba(4,12,24,.66);
+  border: 1px solid rgba(255,255,255,.20);
+  box-shadow: 0 8px 22px rgba(0,0,0,.25);
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 12px;
+  row-gap: 3px;
+  align-items: start;
+}
+
+.climateLegend strong {
+  display: block;
+  grid-column: 1 / -1;
+  margin-bottom: 3px;
+  font-size: 10px;
+}
+
+.climateLegend span {
+  display: grid;
+  grid-template-columns: 9px 1fr;
+  align-items: center;
+  column-gap: 5px;
+  margin: 0;
+  color: #e9f3ff;
+  font-size: 8.5px;
+  line-height: 1;
+}
+
+.lg {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.58);
+  display: inline-block;
+  flex: 0 0 8px;
+}
+
+.lg.karadeniz { background: #25c760; }
+.lg.akdeniz { background: #a84ff0; }
+.lg.marmara { background: #3f83f8; }
+.lg.ic-karasal { background: #ffd21a; }
+.lg.sert-karasal { background: #ff8f12; }
+.lg.guneydogu-karasal { background: #ff4b1f; }
+
+.zoom {
+  position: absolute;
+  right: 22px;
+  bottom: 34px;
+  z-index: 6;
+  display: grid;
+  gap: 7px;
+}
+
+.zoom button {
+  width: 46px;
+  height: 40px;
+  font-size: 22px;
+  color: white;
+  background: rgba(0,0,0,.50);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.cityInfoCard {
+  display: block;
+  position: relative;
+  inset: auto;
+  left: auto;
+  right: auto;
+  top: auto;
+  bottom: auto;
+  z-index: 4;
+  flex: 0 0 auto;
+  width: auto;
+  max-height: none;
+  overflow-y: auto;
+  margin: 0 14px 6px;
+  transform: translateY(-38px);
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(7, 21, 41, .97), rgba(12, 36, 66, .97));
+  border: 1px solid rgba(255,255,255,.24);
+  box-shadow: 0 16px 40px rgba(0,0,0,.42);
+}
+
+.cityInfoCard.active {
+  display: block;
+}
+
+.cityInfoHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  padding-bottom: 36px;
+  margin-bottom: 8px;
+}
+
+.cityInfoEyebrow {
+  display: inline-block;
+  color: #ffd66d;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .3px;
+  margin-bottom: 2px;
+}
+
+.cityInfoHeader h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.cityInfoHeader p {
+  margin: 3px 0 0;
+  color: #cfe4ff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+
+.cityInfoGrid {
+  display: grid;
+  grid-template-columns: 1.4fr .9fr;
+  gap: 10px;
+}
+
+.cityInfoBlock,
+.cityPremiumBlock {
+  border-radius: 13px;
+  padding: 8px;
+  background: rgba(255,255,255,.055);
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+.cityInfoBlock strong,
+.cityPremiumBlock strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.cityPremiumBlock p {
+  margin: 0;
+  color: #edf6ff;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.cityInfoBlock ul {
+  margin: 0;
+  padding-left: 17px;
+}
+
+.cityInfoBlock li {
+  margin: 3px 0;
+  font-size: 12px;
+  line-height: 1.22;
+}
+
+.cityPremiumBlock {
+  background: linear-gradient(135deg, rgba(212,155,42,.20), rgba(255,214,109,.07));
+  border-color: rgba(255,214,109,.28);
+}
+
+li::marker {
+  color: #6acc35;
+}
+
+.bottomCards {
+  display: flex;
+  gap: 9px;
+  padding: 0 14px 10px;
+  overflow-x: auto;
+}
+
+.bottomCards button {
+  min-width: 132px;
+  padding: 10px 13px;
+  border-radius: 11px;
+  color: white;
+  background: rgba(12, 31, 55, .92);
+  border: 1px solid rgba(255,255,255,.22);
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    height: 56px;
+    flex-wrap: nowrap;
+    gap: 7px;
+    padding: 6px 7px;
+  }
+
+  .brand {
+    min-width: 0;
+    gap: 5px;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
+  h1 {
+    font-size: 15px;
+    letter-spacing: .2px;
+  }
+
+  label {
+    font-size: 0;
+  }
+
+  select {
+    margin-left: 0;
+    padding: 7px 7px;
+    max-width: 128px;
+    font-size: 11px;
+  }
+
+  .premium {
+    padding: 8px 8px;
+    font-size: 11px;
+  }
+
+  .main {
+    grid-template-columns: 82px 1fr;
+    height: calc(100vh - 56px);
+  }
+
+  .sidebar {
+    padding: 8px 5px;
+  }
+
+  .nav {
+    height: 62px;
+    font-size: 21px;
+  }
+
+  .nav span {
+    font-size: 11px;
+  }
+
+  .mapArea {
+    min-height: 0;
+  }
+
+  .turkeyMap {
+    flex-basis: min(37vh, 280px);
+    min-height: 200px;
+    margin: 5px 8px 0;
+  }
+
+  .seaSvg {
+    font-size: 13px;
+  }
+
+  .marmaraSvg {
+    font-size: 10px;
+  }
+
+  .adalarSvg {
+    font-size: 11px;
+  }
+
+  .clicked-city-label-text {
+    font-size: 15px;
+  }
+
+  .cityInfoCard,
+  .cityInfoCard.active {
+    position: relative;
+    inset: auto;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    max-height: 29vh;
+    margin: 0 8px 5px;
+    padding: 8px 10px;
+  }
+
+  .climateLegend {
+    top: auto;
+    bottom: 36px;
+    width: min(86%, 660px);
+    padding: 5px 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 10px;
+    row-gap: 3px;
+  }
+
+  .climateLegend span {
+    grid-template-columns: 9px 1fr;
+    font-size: 8px;
+    line-height: 1;
+  }
+
+  .cityInfoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .cityInfoHeader h2 {
+    font-size: 21px;
+  }
+
+  .bottomCards {
+    padding: 0 8px 6px;
+  }
+
+  .bottomCards button {
+    min-width: 122px;
+    padding: 9px 11px;
+  }
+}
+
+
+.topicSelectHidden {
+  display: none !important;
+}
+
+.selectors {
+  margin-left: 22px;
+}
+
+@media (max-width: 900px) {
+  .selectors {
+    margin-left: auto;
+  }
+
+  #examSelect {
+    max-width: 142px;
+  }
+}
+
+
+/* 14.0: Üst başlık sadeleştirildi; logo ve demo yazısı kaldırıldı. */
+.brand-title-only {
+  min-width: 0;
+  flex: 0 1 auto;
+  white-space: nowrap;
+}
+
+.brand-title-only h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: .2px;
+  font-weight: 900;
+  text-transform: none;
+  color: #f3f8ff;
+  text-shadow: 0 2px 10px rgba(31, 140, 255, .35);
+}
+
+.brand-globe {
+  display: inline-block;
+  font-size: .92em;
+  transform: translateY(1px);
+}
+
+@media (max-width: 900px) {
+  .brand-title-only {
+    max-width: 130px;
+  }
+
+  .brand-title-only h1 {
+    font-size: 20px;
+    letter-spacing: 0;
+  }
+}
+
+
+/* 14.1: Alt konu butonları bilgi kartı altında 3 x 2 kompakt grid yapıldı. */
+.bottomCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0 14px 10px;
+  overflow: visible;
+}
+
+.bottomCards button {
+  min-width: 0;
+  width: 100%;
+  padding: 10px 8px;
+  font-size: 13px;
+  line-height: 1.15;
+  white-space: normal;
+}
+
+@media (max-width: 900px) {
+  .bottomCards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 0 8px 6px;
+  }
+
+  .bottomCards button {
+    min-width: 0;
+    padding: 8px 5px;
+    font-size: 11px;
+    line-height: 1.12;
+  }
+}
